@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/atmosphere.css" />
+  <link rel="stylesheet" href="./styles/header-nav.css" />
+  <link rel="stylesheet" href="./styles/progress-bar.css" />
+  <link rel="stylesheet" href="./styles/schedule.css" />
+  <link rel="stylesheet" href="../shared/subpanel-header.css" />
+</head>
+<body>
+  <!-- 保留原版四色渐变，裁切形状复用主岛的 DeepSeek 鲸鱼路径。 -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <path id="p-deepseek-shape" transform="translate(3.69 0.03) scale(3.887)" d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/>
+      <clipPath id="p-deepseek-clip" clipPathUnits="userSpaceOnUse">
+        <use href="#p-deepseek-shape" />
+      </clipPath>
+      <radialGradient id="p-whale-top" cx="76%" cy="14%" r="60%">
+        <stop offset="0%" stop-color="#FF5263"/><stop offset="46%" stop-color="#EA4335"/><stop offset="100%" stop-color="#EA4335" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p-whale-left" cx="6%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#FFE14D"/><stop offset="48%" stop-color="#FBBC04"/><stop offset="100%" stop-color="#FBBC04" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p-whale-bottom" cx="50%" cy="94%" r="60%">
+        <stop offset="0%" stop-color="#2CE672"/><stop offset="48%" stop-color="#34A853"/><stop offset="100%" stop-color="#34A853" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="p-whale-right" cx="94%" cy="50%" r="44%">
+        <stop offset="0%" stop-color="#5BA0FF"/><stop offset="56%" stop-color="#4285F4"/><stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="p-deepseek-whale" viewBox="0 0 100 100">
+        <g clip-path="url(#p-deepseek-clip)">
+          <rect x="0" y="0" width="100" height="100" fill="#3B82F6"/>
+          <rect x="0" y="0" width="100" height="100" fill="url(#p-whale-top)"/>
+          <rect x="0" y="0" width="100" height="100" fill="url(#p-whale-left)"/>
+          <rect x="0" y="0" width="100" height="100" fill="url(#p-whale-bottom)"/>
+          <rect x="0" y="0" width="100" height="100" fill="url(#p-whale-right)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="planner-frame" id="planner-frame" data-dock-side="right">
+    <div class="planner-window" id="planner-window" data-time-phase="noon">
+      <!-- 动态时间光影与天体氛围层（随当前时间自动流转，悬停进度条便签时即时切换预览） -->
+      <div class="atmosphere-layer" aria-hidden="true">
+        <div class="atmosphere-sky"></div>
+        <div class="atmosphere-stars"></div>
+        <div class="atmosphere-orb"></div>
+        <div class="atmosphere-horizon"></div>
+      </div>
+      <div class="window-specular" aria-hidden="true"></div>
+      <div class="planner-rim-glow" aria-hidden="true"></div>
+
+      <div class="planner-inner" id="planner-inner">
+
+      <!-- 顶部拖动栏 + 常态化展示开关 -->
+      <header class="planner-header">
+        <div class="header-left">
+          <svg class="header-star" id="header-star" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#p-deepseek-whale" />
+          </svg>
+          <div class="header-titles">
+            <span class="header-title">时间规划备忘录</span>
+            <span class="header-date" id="header-date">--月--日 · 周-</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="icon-btn pin-btn"
+            id="btn-always-show"
+            role="switch"
+            aria-checked="false"
+            aria-label="固定窗口"
+            title="开启后窗口将置顶常驻桌面，重启后也会自动展开"
+          >
+            <svg width="13" height="13" aria-hidden="true">
+              <use href="../shared/subpanel-header-icons.svg#pin"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn close-btn" id="btn-close" title="关闭窗口 (Esc)">
+            <svg width="13" height="13" aria-hidden="true">
+              <use href="../shared/subpanel-header-icons.svg#close"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 时间可视化仪表区：实时时钟 + 横向回到今日 + 24h 便签进度条 -->
+      <section class="day-hero">
+        <div class="clock-row">
+          <div class="clock-main">
+            <span class="clock-time" id="clock-time">00:00:00</span>
+            <span class="clock-pct" id="clock-pct">今日已过 0.0%</span>
+          </div>
+          <button type="button" class="back-today-btn" id="btn-back-today" title="切回今天的时间线">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+            <span>回到今日</span>
+          </button>
+        </div>
+
+        <!-- 24 小时便签进度条：上方为可悬停展开的小便签，下方为时段区间与实时指针 -->
+        <div class="day-progress-block" id="day-progress-block">
+          <div class="bar-notes-stage" id="day-bar-notes" aria-label="当日时间节点便签"></div>
+
+          <div class="day-bar-track" id="day-bar-track">
+            <div class="day-bar-fill" id="day-bar-fill"></div>
+            <div class="day-bar-segments" id="day-bar-segments"></div>
+            <div class="day-bar-now" id="day-bar-now" title="当前时间">
+              <span class="now-cap"></span>
+            </div>
+          </div>
+
+          <div class="day-scale">
+            <span>00:00</span>
+            <span>06:00</span>
+            <span>12:00</span>
+            <span>18:00</span>
+            <span>24:00</span>
+          </div>
+
+          <!-- 悬停便签精细展开详情浮卡（动态边界钳制防裁切） -->
+          <div class="note-popover" id="note-popover" aria-hidden="true">
+            <div class="pop-top">
+              <span class="pop-phase" id="pop-phase">☀️ 正午</span>
+              <span class="pop-time" id="pop-time">12:00</span>
+              <span class="pop-delta" id="pop-delta">还有 30分</span>
+            </div>
+            <div class="pop-title" id="pop-title">日程标题</div>
+            <div class="pop-note" id="pop-note" style="display:none"></div>
+            <div class="pop-foot">
+              <span class="pop-priority" id="pop-priority">中优先级</span>
+              <span class="pop-hint">点击定位到列表</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 双视图切换（今日单日时间线 vs 逐日多日日程表）与横向日期选择条 -->
+      <nav class="schedule-nav" aria-label="日程视图与日期筛选">
+        <div class="view-tabs" role="tablist">
+          <div class="view-tabs-thumb" id="view-tabs-thumb" aria-hidden="true"></div>
+          <button type="button" class="view-tab active" id="tab-day-view" data-view="day" role="tab" aria-selected="true">
+            <span id="tab-day-label">今日时间线</span>
+            <span class="tab-badge" id="badge-day-count">0</span>
+          </button>
+          <button type="button" class="view-tab" id="tab-multi-view" data-view="multi" role="tab" aria-selected="false">
+            <span>多日日程表</span>
+            <span class="tab-badge" id="badge-future-count">0</span>
+          </button>
+        </div>
+
+        <div class="date-strip" id="date-strip" role="listbox" aria-label="按日期查看安排"></div>
+      </nav>
+
+      <!-- 极简玻璃胶囊折叠条：默认折叠以下识屏录入条与日程明细，点击后随物理弹簧向下展开 -->
+      <button
+        type="button"
+        class="details-toggle-bar"
+        id="btn-toggle-details"
+        aria-expanded="false"
+        aria-label="展开或收起日程详情"
+      >
+        <span class="details-toggle-pill" aria-hidden="true">
+          <span class="details-toggle-wing"></span>
+          <svg class="details-toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+          <span class="details-toggle-wing"></span>
+        </span>
+      </button>
+
+      <div class="planner-details-body" id="planner-details-body">
+      <!-- 累积输入条：屏幕识别 / 手动输入（托管于统一主会话，增量补丁同步） -->
+      <section class="ingest-section">
+        <form class="ingest-form" id="ingest-form" autocomplete="off">
+          <button type="button" class="ingest-screen-btn" id="btn-ingest-screen" title="截屏识别当前画面中的日程并追加">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+              <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+              <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+              <circle cx="12" cy="12" r="2.2"/>
+            </svg>
+            <span>识屏</span>
+          </button>
+          <input
+            type="text"
+            class="ingest-input"
+            id="ingest-input"
+            placeholder="补充今日安排，如「14:30 开会，今晚 8 点复习」…"
+            spellcheck="false"
+          />
+          <button type="submit" class="ingest-send-btn" id="btn-ingest-send" title="添加到时间线 (Enter)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5"/>
+              <path d="M6 11l6-6 6 6"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="sync-bar">
+          <span class="sync-status" id="sync-status">
+            <span class="sync-dot" id="sync-dot"></span>
+            <span id="sync-text">Harness统一主会话就绪 · 跨模块持续累积</span>
+          </span>
+          <button type="button" class="clear-done-btn" id="btn-clear-done">清除已完成</button>
+        </div>
+      </section>
+
+      <!-- 清晰分层的待办内容滚动区 -->
+      <main class="timeline-scroll" id="timeline-scroll">
+        <div class="empty-state" id="empty-state" style="display:none">
+          <div class="empty-icon" id="empty-icon" aria-hidden="true">
+            <!-- 沿用原版空状态的阶段色，形状和标题栏共用同一条 DeepSeek 路径。 -->
+            <svg viewBox="0 0 100 100" width="1em" height="1em" fill="currentColor" style="vertical-align: middle">
+              <use href="#p-deepseek-shape" />
+            </svg>
+          </div>
+          <div class="empty-title" id="empty-title">这一天还没有安排</div>
+          <div class="empty-desc" id="empty-desc">点击上方「识屏」直接提取屏幕日程，或手动输入一条安排，所有规划会在统一主会话中持续累积。</div>
+        </div>
+        <div class="timeline-content" id="timeline-content"></div>
+      </main>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./planner-utils.js"></script>
+  <script defer src="../shared/subpanel-motion.js"></script>
+  <script defer src="./modules/progress-stage.js"></script>
+  <script defer src="./modules/schedule-views.js"></script>
+  <script defer src="./planner.js"></script>
+</body>
+</html>

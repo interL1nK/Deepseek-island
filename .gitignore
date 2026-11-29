@@ -1,0 +1,53 @@
+# ============================================================
+# DeepSeek Island — Git 忽略规则
+# ============================================================
+
+# ---- 依赖与构建产物 ----
+node_modules/
+dist/
+build/
+out/
+
+# ---- 本地备份与临时文件 ----
+backups/
+*.bak
+*.bak-*
+*.old
+*.prev
+*.tmp
+*.log
+
+# ---- 隐私与运行时数据（绝不入库）----
+# 识屏截图缓存、拖拽暂存、UI 快照、个人配置
+captures/
+*.refmap.json
+refmap.json
+snapshots/
+local-plugins/
+*.tgz
+
+# ---- 内置运行时与内嵌插件 ----
+# 这些由 tools/bundle-*.mjs 从外部重新生成，体积大且可重建
+runtime/
+vendor/
+
+# ---- 打包中间产物 ----
+stage/
+*.exe
+*.zip
+*.sha256
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 敏感文件 ----
+.env
+.env.*
+*.pem
+*.key
+credentials.*
+secrets.*

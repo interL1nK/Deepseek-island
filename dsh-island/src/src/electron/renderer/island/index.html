@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/pill-toast.css" />
+  <link rel="stylesheet" href="./styles/expanded.css" />
+  <link rel="stylesheet" href="./styles/chat.css" />
+  <link rel="stylesheet" href="./styles/composer.css" />
+  <link rel="stylesheet" href="./styles/harness-deck.css" />
+  <link rel="stylesheet" href="./styles/harness-popover.css" />
+  <link rel="stylesheet" href="./styles/vision-guard.css" />
+</head>
+<body>
+  <!-- Shared 4-color Deepseek Sparkle SVG definitions -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <clipPath id="deepseek-star-clip" clipPathUnits="userSpaceOnUse">
+        <path d="M48.6 4.8 C49.2 2.8 50.8 2.8 51.4 4.8 C57.0 28.8 71.2 43.0 95.2 48.6 C97.2 49.2 97.2 50.8 95.2 51.4 C71.2 57.0 57.0 71.2 51.4 95.2 C50.8 97.2 49.2 97.2 48.6 95.2 C43.0 71.2 28.8 57.0 4.8 51.4 C2.8 50.8 2.8 49.2 4.8 48.6 C28.8 43.0 43.0 28.8 48.6 4.8 Z"/>
+      </clipPath>
+      </radialGradient>
+    <!-- 主品牌标：DeepSeek 官方鲸鱼（蓝色）。
+         原为四角星四色渐变，背景不透明；现改为单色路径，背景透明。
+         路径取自官方矢量（simple-icons v16 deepseek.svg），未做任何形状改动。
+         transform 是把 24×24 的原始路径放进本 symbol 的 100×100 坐标系：
+         宽度占满 92%，水平居中，高宽比保持原样（鲸鱼本身偏扁）。 -->
+    <symbol id="deepseek-sparkle" viewBox="0 0 100 100">
+      <path fill="#4D6BFE" transform="translate(3.69 0.03) scale(3.887)" d="
+M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45
+"/>
+    </symbol>
+      <!-- Harness App Logo (icon body only, transparent background) -->
+      <clipPath id="harness-arch-clip" clipPathUnits="userSpaceOnUse">
+        <path d="M50 6 C57.4 6 64.5 12.2 69.6 23.6 C73.6 35.6 77.4 48.2 81.2 60.7 C84.6 71.8 89.8 81.2 96.6 88.4 C99.6 91.8 96.4 95.8 89.4 92.6 C82.4 88.0 74.4 76.8 66.2 63.4 C61.4 56.0 56.4 53.7 50 53.7 C43.6 53.7 38.6 56.0 33.8 63.4 C25.6 76.8 17.6 88.0 10.6 92.6 C3.6 95.8 0.4 91.8 3.4 88.4 C10.2 81.2 15.4 71.8 18.8 60.7 C22.6 48.2 26.4 35.6 30.4 23.6 C35.5 12.2 42.6 6 50 6 Z"/>
+      </clipPath>
+      <radialGradient id="harness-red" cx="68%" cy="17%" r="44%">
+        <stop offset="0%" stop-color="#FF4F38"/>
+        <stop offset="38%" stop-color="#F55644" stop-opacity="0.95"/>
+        <stop offset="68%" stop-color="#D85F7A" stop-opacity="0.62"/>
+        <stop offset="88%" stop-color="#8A7EC8" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#3688FD" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="harness-green" cx="24%" cy="29%" r="38%">
+        <stop offset="0%" stop-color="#76C860" stop-opacity="0.96"/>
+        <stop offset="40%" stop-color="#52BA7E" stop-opacity="0.86"/>
+        <stop offset="72%" stop-color="#36A2C4" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#3688FD" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="harness-orange" cx="48%" cy="5%" r="27%">
+        <stop offset="0%" stop-color="#FF9D24" stop-opacity="0.96"/>
+        <stop offset="38%" stop-color="#F5A42A" stop-opacity="0.82"/>
+        <stop offset="72%" stop-color="#E0A248" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#E0A248" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="harness-yellow" cx="38%" cy="9%" r="17%">
+        <stop offset="0%" stop-color="#ECC426" stop-opacity="0.82"/>
+        <stop offset="55%" stop-color="#C6BE42" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="#76C860" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="harness-blue-core" cx="50%" cy="62%" r="40%">
+        <stop offset="0%" stop-color="#3688FD" stop-opacity="0.98"/>
+        <stop offset="52%" stop-color="#3B8EF8" stop-opacity="0.72"/>
+        <stop offset="84%" stop-color="#3D8FF6" stop-opacity="0.26"/>
+        <stop offset="100%" stop-color="#3D8FF6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="harness-foot-left" cx="9%" cy="91%" r="22%">
+        <stop offset="0%" stop-color="#5AA4FC" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#3688FD" stop-opacity="0"/>
+      </radialGradient>
+    <!-- 次品牌标：同一只鲸鱼的白色版（原为拱形多色渐变）。
+         形状与上一个 symbol 完全一致，只把填充改成白色，供深色胶囊上使用。 -->
+    <symbol id="harness-logo" viewBox="0 0 100 100">
+      <path fill="#FFFFFF" transform="translate(3.69 0.03) scale(3.887)" d="
+M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45
+"/>
+    </symbol>
+    </defs>
+  </svg>
+
+  <div id="stage">
+    <div id="island-shell" class="island-shell" data-mode="hidden" data-status="idle" data-interaction="edge-peek">
+      <div class="island-outer-glow" aria-hidden="true"></div>
+
+      <div id="island" class="island" data-mode="hidden" data-status="idle" data-interaction="edge-peek">
+        <div class="island-rim-glow" aria-hidden="true"></div>
+        <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+        <div class="island-aurora" aria-hidden="true"></div>
+        <div class="island-specular" aria-hidden="true"></div>
+        <div class="island-brand-ripple" id="island-brand-ripple" aria-hidden="true"></div>
+        <div class="island-logo-transfer" id="island-logo-transfer" aria-hidden="true" hidden>
+          <span class="deepseek-logo-halo"></span>
+          <svg viewBox="0 0 100 100"><use href="#deepseek-sparkle" /></svg>
+        </div>
+
+        <!-- 1. COMPACT PILL VIEW -->
+        <div class="view view-compact" id="view-compact">
+          <div class="compact-left">
+            <div class="deepseek-logo-wrap compact-logo" id="compact-logo">
+              <span class="deepseek-logo-halo"></span>
+              <svg class="deepseek-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <use class="compact-logo-deepseek" href="#deepseek-sparkle" />
+                <use class="compact-logo-harness" href="#harness-logo" />
+              </svg>
+            </div>
+            <span class="compact-label" id="compact-label">Deepseek</span>
+          </div>
+          <div class="compact-right">
+            <div class="eq-bars" id="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="compact-clock" id="compact-clock">12:00</span>
+          </div>
+        </div>
+
+        <!-- 2. TOAST / NOTIFICATION MORPH VIEW -->
+        <div class="view view-toast" id="view-toast" data-toast-type="info">
+          <div class="toast-icon-wrap" id="toast-icon-wrap">
+            <svg class="toast-ring" viewBox="0 0 40 40">
+              <circle class="toast-ring-bg" cx="20" cy="20" r="17" />
+              <circle class="toast-ring-fg" id="toast-ring-fg" cx="20" cy="20" r="17" />
+            </svg>
+            <svg class="deepseek-svg toast-deepseek" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#deepseek-sparkle" />
+            </svg>
+          </div>
+          <div class="toast-text">
+            <div class="toast-head-row">
+              <div class="toast-title" id="toast-title">Deepseek Island</div>
+              <span class="toast-type-tag" id="toast-type-tag">通知</span>
+            </div>
+            <div class="toast-msg" id="toast-msg">通知内容</div>
+          </div>
+          <button type="button" class="toast-close-btn" id="toast-close-btn" title="关闭通知" aria-label="关闭通知">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2.5. FILE DROPZONE SPLIT OVERLAY VIEW (LEFT: FILE SHELF / RIGHT: DEEPSEEK READ & THINK) -->
+        <div class="view view-dropzone" id="view-dropzone" aria-hidden="true">
+          <div class="dropzone-split" id="dropzone-split">
+            <div class="drop-zone-card drop-zone-shelf" id="drop-zone-shelf" data-drop-action="shelf">
+              <div class="drop-zone-icon drop-shelf-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <rect x="6.5" y="3.5" width="11" height="9" rx="2.4" fill="rgba(125, 211, 252, 0.22)" stroke="rgba(186, 230, 253, 0.72)" stroke-width="1.5"/>
+                  <path d="M9.5 6.8h5M9.5 9.4h3.2" stroke="rgba(224, 242, 254, 0.85)" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M3.5 12.2v4.3A3.5 3.5 0 0 0 7 20h10a3.5 3.5 0 0 0 3.5-3.5v-4.3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 13h4.2c.7 1.4 2 2.2 3.8 2.2s3.1-.8 3.8-2.2H20" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="drop-zone-text">
+                <div class="drop-zone-title">文件托盘</div>
+                <div class="drop-zone-desc">暂存与跨窗接力</div>
+              </div>
+            </div>
+
+            <div class="drop-zone-card drop-zone-deepseek" id="drop-zone-deepseek" data-drop-action="deepseek">
+              <div class="drop-zone-icon drop-deepseek-wrap" aria-hidden="true">
+                <span class="deepseek-logo-halo"></span>
+                <svg class="deepseek-svg drop-deepseek-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href="#deepseek-sparkle" />
+                </svg>
+              </div>
+              <div class="drop-zone-text">
+                <div class="drop-zone-title">读取思考</div>
+                <div class="drop-zone-desc">Deepseek 立即解读</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. EXPANDED & CONVERSATION VIEW -->
+        <div class="view view-expanded" id="view-expanded">
+          <div class="deck-morph-stage" id="deck-morph-stage" aria-hidden="true"></div>
+          <!-- Top Bar (Zero API Key clutter!) -->
+          <div class="exp-top-tools stagger-1">
+            <span class="status-badge" id="status-pill">
+              <span class="status-dot"></span>
+              <span id="status-pill-text">Deepseek 4 Hydrogen · Chat</span>
+            </span>
+            <div class="tool-btn-group">
+              <button type="button" class="icon-btn btn-back-to-island" id="btn-back-to-island" aria-label="返回主岛" title="返回主岛并结束当前对话">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 19-7-7 7-7M5 12h14"/>
+                </svg>
+              </button>
+              <button class="icon-btn btn-open-shelf" id="btn-open-shelf" title="打开文件托盘（拖入暂存与接力）">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+                  <path d="M4 13h4.5l1.5 2h4l1.5-2H20"/>
+                  <path d="M12 3v8"/>
+                  <path d="m8.5 7.5 3.5 3.5 3.5-3.5"/>
+                </svg>
+                <span class="shelf-btn-dot" id="shelf-btn-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="tool-btn-group">
+              <button class="icon-btn btn-screen-rescan" id="btn-screen-rescan" title="再次截屏识意">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                  <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                  <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                  <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-pin" title="固定展开">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 17v5"/>
+                  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                </svg>
+              </button>
+              <button class="icon-btn btn-open-planner" id="btn-open-planner" title="打开时间规划备忘录视窗">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                  <path d="M8 14h4M8 18h7"/>
+                </svg>
+                <span class="planner-btn-dot" id="planner-btn-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Welcome Body (visible in `expanded` mode before first message) -->
+          <div class="welcome-body" id="welcome-body">
+            <header class="exp-hero stagger-1">
+              <div class="deepseek-logo-wrap hero-logo" id="hero-logo" data-brand="deepseek" role="button" tabindex="0" title="当前：Deepseek 对话模式（点击切换为 Harness 任务模式）" aria-label="切换对话模式（Deepseek / Harness）">
+                <svg class="deepseek-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <path id="hero-brand-mark" fill="#4D6BFE" transform="translate(3.69 0.03) scale(3.887)" d="
+M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45
+"/>
+                </svg>
+              </div>
+              <div class="exp-greeting" id="exp-greeting">Harness, 随时待命</div>
+            </header>
+
+            <section class="menu-grid stagger-2" id="menu-grid-deepseek">
+              <button class="menu-card menu-card-screen" id="action-screen-sense">
+                <span class="card-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                    <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                    <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                    <path d="M12 8.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>
+                  </svg>
+                </span>
+                <span class="card-body">
+                  <span class="card-title">帮我识别当前屏幕内容</span>
+                </span>
+              </button>
+
+              <div class="planner-split-slot" id="planner-split-slot">
+                <button type="button" class="menu-card menu-card-planner planner-main-btn" id="action-planner-main">
+                  <span class="card-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polyline points="12 7 12 12 15.5 14"/>
+                    </svg>
+                  </span>
+                  <span class="card-body">
+                    <span class="card-title">记录或整理我的时间安排</span>
+                  </span>
+                </button>
+
+                <div class="planner-split-halves" id="planner-split-halves" aria-hidden="true">
+                  <button type="button" class="planner-half-btn half-left" id="action-planner-screen" title="截取当前屏幕并提取日程至规划会话">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                      <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                      <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                      <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                      <circle cx="12" cy="12" r="2.2"/>
+                    </svg>
+                    <span>屏幕识别</span>
+                  </button>
+                  <button type="button" class="planner-half-btn half-right" id="action-planner-manual" title="手动输入安排并追加至规划时间线">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"/>
+                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                    </svg>
+                    <span>手动输入</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="menu-card menu-card-shelf menu-card-wide" id="action-open-shelf">
+                <span class="card-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+                    <path d="M4 13h4.5l1.5 2h4l1.5-2H20"/>
+                    <path d="M12 3v8"/>
+                    <path d="m8.5 7.5 3.5 3.5 3.5-3.5"/>
+                  </svg>
+                </span>
+                <span class="card-body">
+                  <span class="card-title" id="shelf-card-label">打开文件托盘暂存并接力文件</span>
+                </span>
+              </button>
+            </section>
+
+            <section class="menu-grid menu-grid-harness stagger-2" id="menu-grid-harness">
+              <button type="button" class="menu-card" data-harness-prompt="为我构建一个 Web 应用">
+                <span class="card-icon">
+                  <svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="46" fill="#FBBC05"/>
+                    <path d="M50 4 A46 46 0 0 1 89.8 27 L50 27 A23 23 0 0 0 30.1 38.5 L10.2 27 A46 46 0 0 1 50 4 Z" fill="#EA4335"/>
+                    <path d="M10.2 27 L30.1 38.5 A23 23 0 0 0 50 73 L30.1 91.5 A46 46 0 0 1 10.2 27 Z" fill="#34A853"/>
+                    <path d="M89.8 27 A46 46 0 0 1 30.1 91.5 L50 73 A23 23 0 0 0 69.9 38.5 L89.8 27 Z" fill="#FBBC05"/>
+                    <circle cx="50" cy="50" r="22" fill="#FFFFFF"/>
+                    <circle cx="50" cy="50" r="17" fill="#4285F4"/>
+                  </svg>
+                </span>
+                <span class="card-body">
+                  <span class="card-title">为我构建一个 Web 应用</span>
+                </span>
+              </button>
+
+              <button type="button" class="menu-card" data-harness-prompt="为我的应用添加 Deepseek 功能">
+                <span class="card-icon">
+                  <svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true">
+                    <use href="#deepseek-sparkle" />
+                  </svg>
+                </span>
+                <span class="card-body">
+                  <span class="card-title">为我的应用添加 Deepseek 功能</span>
+                </span>
+              </button>
+
+              <button type="button" class="menu-card" data-harness-prompt="从其他 AI 开发工具迁移我的配置">
+                <span class="card-icon">
+                  <svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true">
+                      <path fill="currentColor" transform="translate(3.69 0.03) scale(3.887)" d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/>
+                  </svg>
+                </span>
+                <span class="card-body">
+                  <span class="card-title">从其他 AI 开发工具迁移我的配置</span>
+                </span>
+              </button>
+            </section>
+
+            <!-- 灵动岛专属时间规划进度模块（点击打开附属独立时间线视窗） -->
+            <button type="button" class="planner-mini-module stagger-2" id="planner-mini-module" title="打开时间规划备忘录附属视窗">
+              <span class="deck-target-content planner-mini-content" id="planner-mini-content">
+                <span class="mini-progress-col">
+                  <span class="mini-top-row">
+                    <span class="mini-label" id="planner-mini-label">今日进度</span>
+                    <span class="mini-clock-pct" id="planner-mini-pct">00:00 · 0%</span>
+                  </span>
+                  <span class="mini-bar-track">
+                    <span class="mini-bar-fill" id="planner-mini-fill"></span>
+                  </span>
+                </span>
+                <span class="mini-next-col">
+                  <span class="mini-next-title" id="planner-mini-next">点击打开日程视窗</span>
+                  <span class="mini-next-delta" id="planner-mini-delta">备忘录</span>
+                </span>
+                <svg class="mini-open-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7"/>
+                  <path d="M8 7h9v9"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Harness 专属三分区接管中控台（UI 演示阶段，切换至 harness 模块显示） -->
+          <section class="harness-command-deck stagger-2" id="harness-command-deck" aria-label="Harness电脑接管中控台">
+            <button type="button" class="harness-takeover-cta" id="btn-harness-takeover" title="开始或停止电脑接管">
+              <span class="deck-target-content harness-cta-content" id="harness-cta-content">
+                <span class="harness-cta-ring" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>
+                  </svg>
+                </span>
+                <span class="harness-cta-label-row">
+                  <span class="harness-cta-dot is-hidden" id="harness-cta-dot" aria-hidden="true"></span>
+                  <span class="harness-cta-title" id="harness-cta-title">开始接管</span>
+                </span>
+              </span>
+            </button>
+
+            <div class="harness-deck-right">
+              <div class="harness-scheme-track" id="harness-scheme-track" data-scheme="uia" role="tablist" aria-label="接管方案">
+                <div class="deck-target-content harness-track-content" id="harness-track-content">
+                  <div class="harness-scheme-thumb" aria-hidden="true"></div>
+                  <button type="button" class="harness-scheme-btn" data-scheme="mouse" role="tab">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m4 4 7 17 2.5-6.5L20 12Z"/>
+                    </svg>
+                    <span>鼠标接管</span>
+                  </button>
+                  <button type="button" class="harness-scheme-btn is-active" data-scheme="uia" role="tab">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="14" rx="2.5"/>
+                      <path d="M8 9h4M8 13h8"/>
+                    </svg>
+                    <span>无障碍接管</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="harness-win-deck-wrap" id="harness-win-deck-wrap">
+                <button type="button" class="harness-win-trigger" id="harness-win-trigger" aria-expanded="false" title="选择接管目标窗口">
+                  <span class="deck-target-content harness-trigger-content" id="harness-trigger-content">
+                    <span class="harness-win-trigger-main">
+                      <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="rgba(186,214,255,0.78)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                        <path d="M3 9h18"/>
+                      </svg>
+                      <span class="harness-win-prefix" id="harness-win-prefix">后台窗口</span>
+                      <span class="harness-win-summary" id="harness-win-summary">图库 · 下载 · VSCode</span>
+                    </span>
+                    <span class="harness-win-trigger-tail">
+                      <span class="harness-win-count" id="harness-win-count">3</span>
+                      <svg class="harness-win-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m18 15-6-6-6 6"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Live Streaming Harness Conversation Feed -->
+          <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+          <!-- Bottom Deepseek Dialog Composer (Chat | Task + Input + Model Pod) -->
+          <section class="composer-area stagger-3">
+            <div class="mode-switch-wrap">
+              <div class="mode-switch" id="mode-switch" role="tablist" aria-label="对话模式">
+                <div class="mode-switch-thumb" id="mode-switch-thumb"></div>
+                <button type="button" class="mode-btn active" data-chat-mode="chat" role="tab" aria-selected="true">Chat</button>
+                <button type="button" class="mode-btn" data-chat-mode="task" role="tab" aria-selected="false">Task</button>
+              </div>
+            </div>
+
+            <div class="composer-morph-wrap" id="composer-morph-wrap">
+              <form class="deepseek-composer" id="composer-form" autocomplete="off">
+              <div class="composer-attachments" id="composer-attachments">
+                <div class="composer-attachment-list" id="composer-attachment-list" aria-label="待发送的附件"></div>
+              </div>
+              <div class="composer-input-row">
+              <div class="composer-command-picker" id="composer-command-picker">
+                <button type="button" class="composer-icon-btn composer-plus" id="composer-plus"
+                  title="指令菜单" aria-label="指令菜单" aria-haspopup="menu" aria-expanded="false" aria-controls="composer-command-menu">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </button>
+                <div class="composer-command-menu" id="composer-command-menu" role="menu" aria-labelledby="composer-command-title" inert>
+                  <div class="composer-command-title" id="composer-command-title">指令</div>
+                  <button type="button" class="composer-command-option" role="menuitem" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" opacity=".45"/>
+                      <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/>
+                    </svg>
+                    <span>压缩</span><span class="composer-command-alias">compact</span>
+                  </button>
+                  <button type="button" class="composer-command-option" role="menuitem" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3 4.8 6v5.1c0 4.2 2.8 7.7 7.2 9.9 4.4-2.2 7.2-5.7 7.2-9.9V6L12 3Z"/>
+                      <path d="M12 8v4m0 3h.01"/>
+                    </svg>
+                    <span>权限</span><span class="composer-command-alias">permission</span>
+                  </button>
+                  <button type="button" class="composer-command-option" role="menuitem" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <ellipse cx="12" cy="6" rx="7.5" ry="3"/>
+                      <path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>
+                    </svg>
+                    <span>模型</span><span class="composer-command-alias">model</span>
+                  </button>
+                  <button type="button" class="composer-command-option" role="menuitem" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3.5v11m-4-4 4 4 4-4M4.5 15v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4"/>
+                    </svg>
+                    <span>下载日志</span><span class="composer-command-alias">export</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="composer-input-wrap">
+                <textarea
+                  id="composer-input"
+                  class="composer-input"
+                  rows="1"
+                  placeholder="问问 Deepseek"
+                  aria-label="输入消息"
+                  spellcheck="false"
+                ></textarea>
+                <textarea
+                  id="composer-input-measure"
+                  class="composer-input composer-input-measure"
+                  rows="1"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  readonly
+                ></textarea>
+              </div>
+
+              <!-- Unified Right Model Switcher Capsule -->
+              <div class="model-picker" id="model-picker" data-selected="deepseek-hydrogen">
+                <button
+                  type="button"
+                  class="model-capsule-btn"
+                  id="model-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  title="切换 Harness 模型（免 Key 复用账号）"
+                >
+                  <span class="model-capsule-gem" aria-hidden="true">✦</span>
+                  <span class="model-capsule-label" id="model-capsule-label">Hydrogen</span>
+                  <svg class="model-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </button>
+
+                <div class="model-menu" id="model-menu" role="listbox" aria-label="选择模型">
+                  <div class="model-menu-specular" aria-hidden="true"></div>
+                  <div class="model-menu-header">
+                    <span>HARNESS MODEL</span>
+                    <span class="model-menu-hint">免 Key 账号直连</span>
+                  </div>
+                  <div class="model-options-list" id="model-options-list">
+                    <div class="model-active-pill" id="model-active-pill" aria-hidden="true"></div>
+
+                    <button type="button" class="model-option active" data-model="deepseek-hydrogen" data-short="Hydrogen" role="option" aria-selected="true">
+                      <span class="model-opt-badge badge-hydrogen" aria-hidden="true">✦</span>
+                      <span class="model-opt-main">
+                        <span class="model-opt-name">Deepseek 4 Hydrogen</span>
+                        <span class="model-opt-desc">高速日常编程与智能体主力 · 轻量极速响应</span>
+                      </span>
+                      <span class="model-opt-indicator" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" class="model-option" data-model="deepseek-neon" data-short="Neon" role="option" aria-selected="false">
+                      <span class="model-opt-badge badge-neon" aria-hidden="true">✦</span>
+                      <span class="model-opt-main">
+                        <span class="model-opt-name">Deepseek 4 Neon</span>
+                        <span class="model-opt-desc">前沿智能与高速闭环 · 编程与科研主力</span>
+                      </span>
+                      <span class="model-opt-indicator" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" class="model-option" data-model="deepseek-carbon" data-short="Carbon" role="option" aria-selected="false">
+                      <span class="model-opt-badge badge-carbon" aria-hidden="true">✦</span>
+                      <span class="model-opt-main">
+                        <span class="model-opt-name">Deepseek 4 Carbon</span>
+                        <span class="model-opt-desc">最强深度推理旗舰 · 复杂工程与安全研究</span>
+                      </span>
+                      <span class="model-opt-indicator" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Send Button (revealed when typing) / Stop Button (while streaming) -->
+              <button type="submit" class="composer-send-btn" id="composer-send" title="发送 (Enter)">
+                <svg class="icon-send-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/>
+                  <path d="M6 11l6-6 6 6"/>
+                </svg>
+                <svg class="icon-stop-sq" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="5" y="5" width="14" height="14" rx="3"/>
+                </svg>
+              </button>
+              </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- HARNESS 动态尺寸窗口缩略图二级菜单（置于 #island 外侧以免被 overflow: hidden 裁剪） -->
+      <div class="harness-win-popover" id="harness-win-popover" data-scheme="uia" role="dialog" aria-label="接管窗口缩略图选择">
+        <div class="harness-pop-aurora" aria-hidden="true"></div>
+        <div class="harness-pop-specular" aria-hidden="true"></div>
+        <div class="harness-pop-head">
+          <div class="harness-pop-head-left">
+            <span class="harness-pop-title" id="harness-pop-title">后台接管窗口</span>
+            <span class="harness-pop-hint" id="harness-pop-hint">可多选</span>
+            <span class="harness-pop-size" id="harness-pop-size">8 窗 · 3×3</span>
+          </div>
+          <div class="harness-pop-head-right">
+            <button type="button" class="harness-pop-select-all" id="btn-harness-select-all">全选</button>
+            <button type="button" class="harness-pop-done" id="btn-harness-done-win">完成</button>
+          </div>
+        </div>
+        <div class="harness-win-grid" id="harness-win-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="../shared/markdown.js"></script>
+  <script defer src="../planner/planner-utils.js"></script>
+  <script defer src="./modules/sparkle.js"></script>
+  <script defer src="./modules/morph.js"></script>
+  <script defer src="./modules/toast.js"></script>
+  <script defer src="./modules/dropzone.js"></script>
+  <!-- 逐字浮现渲染器：把整块到达的回复变成有节奏地出字。
+       必须在 chat-feed.js 之前加载——后者在创建助手气泡时会直接取用它。 -->
+  <script defer src="./modules/typewriter.js"></script>
+  <script defer src="./modules/chat-feed.js"></script>
+  <script defer src="./modules/vision-guard.js"></script>
+  <script defer src="./modules/planner-mini.js"></script>
+  <script defer src="./modules/harness-deck.js"></script>
+  <script defer src="./modules/brand-morph.js"></script>
+  <script defer src="./modules/logo-transfer.js"></script>
+  <script defer src="./modules/attachment-layout.js"></script>
+  <script defer src="./modules/attachment-motion.js"></script>
+  <script defer src="./island.js"></script>
+</body>
+</html>

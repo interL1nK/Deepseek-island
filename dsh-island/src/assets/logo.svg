@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="gemStar">
+      <path d="M64 12 C67 44 84 61 116 64 C84 67 67 84 64 116 C61 84 44 67 12 64 C44 61 61 44 64 12 Z"/>
+    </clipPath>
+    <radialGradient id="gTop" cx="50%" cy="8%" r="58%">
+      <stop offset="0%" stop-color="#FF4757"/>
+      <stop offset="48%" stop-color="#EA4335"/>
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gLeft" cx="10%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#FFE047"/>
+      <stop offset="48%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#FBBC04" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gBottom" cx="50%" cy="92%" r="58%">
+      <stop offset="0%" stop-color="#2EE572"/>
+      <stop offset="48%" stop-color="#34A853"/>
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gRight" cx="92%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="#4D94FF"/>
+      <stop offset="55%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gCore" cx="54%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#45C4FF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#111116"/>
+  <g clip-path="url(#gemStar)">
+    <rect x="10" y="10" width="108" height="108" fill="#3B82F6"/>
+    <rect x="10" y="10" width="108" height="108" fill="url(#gRight)"/>
+    <rect x="10" y="10" width="108" height="108" fill="url(#gTop)"/>
+    <rect x="10" y="10" width="108" height="108" fill="url(#gLeft)"/>
+    <rect x="10" y="10" width="108" height="108" fill="url(#gBottom)"/>
+    <rect x="10" y="10" width="108" height="108" fill="url(#gCore)"/>
+  </g>
+</svg>

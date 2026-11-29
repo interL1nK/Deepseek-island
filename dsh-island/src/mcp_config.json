@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "dsh-island": {
+      "command": "node",
+      "args": ["{{APP_DIR}}/src/mcp-server.mjs"]
+    },
+    "agent-desktop": {
+      "command": "{{AGENT_DESKTOP_BIN}}",
+      "args": ["mcp"]
+    },
+    "agent-desktop-headed": {
+      "command": "{{AGENT_DESKTOP_BIN}}",
+      "args": ["mcp", "--headed"]
+    }
+  }
+}

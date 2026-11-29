@@ -1,0 +1,129 @@
+/**
+ * 识屏引导卡样式。
+ *
+ * 复用 base.css 的深色玻璃 token（--bg-capsule / --text-primary / --bg-deepseek），
+ * 与通知胶囊同一套视觉语言，不引入新的配色。
+ */
+
+.vision-guard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 4px 2px 8px;
+  padding: 13px 14px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(24, 25, 31, 0.96) 0%, rgba(18, 18, 22, 0.98) 100%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  animation: vision-guard-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vision-guard-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vision-guard-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vision-guard-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--status-dot, #e5b869);
+  box-shadow: 0 0 8px var(--accent-glow, rgba(214, 174, 96, 0.24));
+}
+
+.vision-guard-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary, #f5f7fc);
+  letter-spacing: 0.02em;
+}
+
+.vision-guard-body {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-secondary, rgba(218, 224, 238, 0.72));
+}
+
+.vision-guard-body em {
+  font-style: normal;
+  color: var(--text-primary, #f5f7fc);
+}
+
+.vision-guard-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.vision-guard-cmd code {
+  flex: 1;
+  min-width: 0;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--text-primary, #f5f7fc);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.vision-guard-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 1px;
+}
+
+.vision-guard-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 160ms, color 160ms, transform 160ms;
+}
+
+.vision-guard-btn:active {
+  transform: scale(0.97);
+}
+
+.vision-guard-btn.primary {
+  color: #0d0d12;
+  background: linear-gradient(180deg, rgba(154, 167, 255, 0.94), rgba(138, 122, 214, 0.94));
+}
+
+.vision-guard-btn.primary:hover {
+  background: linear-gradient(180deg, #a9b6ff, #9686de);
+}
+
+.vision-guard-btn.ghost {
+  color: var(--text-muted, rgba(196, 204, 222, 0.54));
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.vision-guard-btn.ghost:hover {
+  color: var(--text-primary, #f5f7fc);
+  background: rgba(255, 255, 255, 0.05);
+}

@@ -1,0 +1,247 @@
+/* 1. 深夜 (00:00 - 05:00)：星夜沉静 */
+.planner-window[data-time-phase="late-night"] {
+  --sky-top: rgba(30, 38, 108, 0.36);
+  --sky-mid: rgba(22, 26, 68, 0.18);
+  --sky-horizon: rgba(74, 82, 168, 0.08);
+  --orb-core: rgba(198, 212, 255, 0.72);
+  --orb-halo: rgba(112, 128, 232, 0.26);
+  --orb-size: 74px;
+  --stars-opacity: 0.75;
+  --bar-start: #5b69d8;
+  --bar-end: #8e9aff;
+  --phase-accent: #aeb8ff;
+  --phase-pill-bg: rgba(128, 142, 244, 0.15);
+  --phase-pill-border: rgba(152, 169, 255, 0.32);
+  --window-rim: rgba(132, 148, 240, 0.22);
+}
+
+/* 2. 破晓 (05:00 - 08:00)：晨曦微露 */
+.planner-window[data-time-phase="dawn"] {
+  --sky-top: rgba(224, 118, 148, 0.24);
+  --sky-mid: rgba(242, 164, 112, 0.12);
+  --sky-horizon: rgba(128, 148, 224, 0.12);
+  --orb-core: rgba(255, 206, 164, 0.92);
+  --orb-halo: rgba(245, 134, 146, 0.34);
+  --orb-size: 98px;
+  --stars-opacity: 0.16;
+  --bar-start: #d87da4;
+  --bar-end: #f6b978;
+  --phase-accent: #ffc796;
+  --phase-pill-bg: rgba(245, 168, 132, 0.16);
+  --phase-pill-border: rgba(255, 192, 148, 0.34);
+  --window-rim: rgba(246, 172, 152, 0.24);
+}
+
+/* 3. 上午 (08:00 - 11:30)：清朗晨光 */
+.planner-window[data-time-phase="morning"] {
+  --sky-top: rgba(74, 168, 238, 0.26);
+  --sky-mid: rgba(88, 206, 214, 0.11);
+  --sky-horizon: rgba(132, 208, 255, 0.08);
+  --orb-core: rgba(220, 246, 255, 0.94);
+  --orb-halo: rgba(98, 198, 248, 0.36);
+  --orb-size: 102px;
+  --stars-opacity: 0;
+  --bar-start: #4ea5f0;
+  --bar-end: #6ee0db;
+  --phase-accent: #8be6f8;
+  --phase-pill-bg: rgba(98, 204, 240, 0.15);
+  --phase-pill-border: rgba(132, 222, 252, 0.34);
+  --window-rim: rgba(122, 210, 250, 0.24);
+}
+
+/* 4. 正午 (11:30 - 14:30)：晴日当空 */
+.planner-window[data-time-phase="noon"] {
+  --sky-top: rgba(92, 164, 252, 0.28);
+  --sky-mid: rgba(248, 208, 122, 0.10);
+  --sky-horizon: rgba(138, 200, 255, 0.09);
+  --orb-core: rgba(255, 242, 198, 0.96);
+  --orb-halo: rgba(252, 204, 108, 0.36);
+  --orb-size: 112px;
+  --stars-opacity: 0;
+  --bar-start: #5b9ef8;
+  --bar-end: #8be3ff;
+  --phase-accent: #ffe39e;
+  --phase-pill-bg: rgba(250, 208, 124, 0.15);
+  --phase-pill-border: rgba(255, 224, 152, 0.34);
+  --window-rim: rgba(178, 212, 255, 0.26);
+}
+
+/* 5. 午后 (14:30 - 17:30)：暖阳斜照 */
+.planner-window[data-time-phase="afternoon"] {
+  --sky-top: rgba(244, 178, 86, 0.23);
+  --sky-mid: rgba(226, 138, 96, 0.10);
+  --sky-horizon: rgba(114, 148, 218, 0.08);
+  --orb-core: rgba(255, 218, 154, 0.94);
+  --orb-halo: rgba(244, 166, 84, 0.34);
+  --orb-size: 104px;
+  --stars-opacity: 0;
+  --bar-start: #7ca4f0;
+  --bar-end: #f4bd70;
+  --phase-accent: #ffd088;
+  --phase-pill-bg: rgba(244, 182, 98, 0.15);
+  --phase-pill-border: rgba(252, 200, 126, 0.34);
+  --window-rim: rgba(244, 192, 126, 0.24);
+}
+
+/* 6. 黄昏 (17:30 - 18:30)：落日熔金 */
+.planner-window[data-time-phase="dusk"] {
+  --sky-top: rgba(236, 106, 108, 0.26);
+  --sky-mid: rgba(162, 92, 196, 0.15);
+  --sky-horizon: rgba(244, 156, 88, 0.12);
+  --orb-core: rgba(255, 178, 136, 0.92);
+  --orb-halo: rgba(236, 108, 138, 0.36);
+  --orb-size: 98px;
+  --stars-opacity: 0.24;
+  --bar-start: #a076e8;
+  --bar-end: #f29674;
+  --phase-accent: #ffb494;
+  --phase-pill-bg: rgba(238, 126, 132, 0.16);
+  --phase-pill-border: rgba(252, 160, 148, 0.36);
+  --window-rim: rgba(238, 138, 144, 0.26);
+}
+
+/* 7. 夜晚 (18:30 - 24:00)：月华流光 */
+.planner-window[data-time-phase="night"] {
+  --sky-top: rgba(56, 86, 178, 0.28);
+  --sky-mid: rgba(74, 58, 148, 0.14);
+  --sky-horizon: rgba(88, 138, 224, 0.08);
+  --orb-core: rgba(220, 234, 255, 0.88);
+  --orb-halo: rgba(124, 162, 246, 0.30);
+  --orb-size: 82px;
+  --stars-opacity: 0.62;
+  --bar-start: #5a7fe8;
+  --bar-end: #9d94ff;
+  --phase-accent: #b8ceff;
+  --phase-pill-bg: rgba(126, 156, 246, 0.15);
+  --phase-pill-border: rgba(162, 188, 255, 0.32);
+  --window-rim: rgba(138, 168, 244, 0.22);
+}
+
+/* 光影背景绘制层（固定基准尺寸 466×656 + strict 隔离，随胶囊展开平滑裁切不重绘） */
+.atmosphere-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 466px;
+  height: 656px;
+  contain: strict;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.planner-frame[data-dock-side="left"] .atmosphere-layer {
+  left: auto;
+  right: 0;
+}
+
+.planner-frame[data-dock-side="bottom"] .atmosphere-layer {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.atmosphere-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(125% 52% at 50% -4%, var(--sky-top) 0%, var(--sky-mid) 48%, rgba(13, 15, 21, 0) 82%),
+    radial-gradient(95% 42% at 50% 104%, var(--sky-horizon) 0%, rgba(13, 15, 21, 0) 70%);
+  transition: opacity 620ms ease, background 620ms ease;
+}
+
+.atmosphere-stars {
+  position: absolute;
+  inset: 0 0 55% 0;
+  opacity: var(--stars-opacity);
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 12%, rgba(204, 224, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 58% 14%, rgba(210, 228, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 72% 26%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 86% 18%, rgba(210, 226, 255, 0.82) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 40%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 42%, rgba(255, 255, 255, 0.58) 50%, transparent 100%);
+  transition: opacity 700ms ease;
+}
+
+.atmosphere-orb {
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-y);
+  width: calc(var(--orb-size) * 1.25);
+  height: calc(var(--orb-size) * 1.25);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--orb-core) 0%,
+    var(--orb-halo) 28%,
+    rgba(255, 255, 255, 0) 56%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.72;
+  transition:
+    left 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 620ms ease,
+    height 620ms ease,
+    opacity 450ms ease;
+}
+
+.planner-window.is-previewing-time .atmosphere-orb {
+  opacity: 0.94;
+}
+
+.atmosphere-horizon {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 168px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--phase-pill-border), transparent);
+  opacity: 0.35;
+  transition: opacity 500ms ease;
+}
+
+.window-specular {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.planner-rim-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--phase-pill-border);
+  box-shadow: inset 0 0 18px -8px var(--orb-halo);
+  pointer-events: none;
+  opacity: calc(0.06 + var(--morph-energy) * 0.62);
+  z-index: 4;
+}
+
+/* 让前景各区域始终高于氛围背景层，并隔离固定区块避免高度变化时重排波及 */
+.planner-header,
+.day-hero,
+.schedule-nav,
+.ingest-section,
+.timeline-scroll {
+  position: relative;
+  z-index: 2;
+}
+
+.planner-header {
+  contain: layout style;
+}
+
+.day-hero {
+  z-index: 8;
+  contain: style;
+}
+

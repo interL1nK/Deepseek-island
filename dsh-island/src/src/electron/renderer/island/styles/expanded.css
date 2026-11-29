@@ -1,0 +1,516 @@
+/* ===========================
+   3. EXPANDED & CONVERSATION VIEW
+   =========================== */
+.view-expanded {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 16px 14px;
+  gap: 9px;
+}
+
+.exp-top-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(236, 240, 248, 0.9);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-dot);
+  box-shadow: 0 0 6px var(--status-dot);
+  flex-shrink: 0;
+}
+
+.tool-btn-group {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(232, 236, 246, 0.78);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.icon-btn:active { transform: scale(0.94); }
+
+.icon-btn.pinned {
+  background: rgba(154, 167, 255, 0.2);
+  border-color: rgba(154, 167, 255, 0.45);
+  color: #e4e9ff;
+}
+
+.icon-btn.subpanel-active {
+  background: rgba(127, 212, 247, 0.18);
+  border-color: rgba(127, 212, 247, 0.48);
+  color: #dff5ff;
+  box-shadow: 0 0 12px -3px rgba(127, 212, 247, 0.42);
+}
+
+.btn-screen-rescan {
+  display: none;
+}
+
+.btn-back-to-island {
+  display: none;
+  border-color: rgba(154, 167, 255, 0.24);
+  background: rgba(154, 167, 255, 0.10);
+  color: #e4e9ff;
+}
+
+.island[data-mode="conversation"] .btn-back-to-island {
+  display: grid;
+}
+
+.planner-btn-dot,
+.shelf-btn-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7fd4f7;
+  box-shadow: 0 0 6px #7fd4f7;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.btn-open-planner.has-pending .planner-btn-dot,
+.btn-open-shelf.has-items .shelf-btn-dot {
+  opacity: 1;
+}
+
+/* Welcome Body vs Conversation Feed */
+.welcome-body {
+  flex: 0 0 261px;
+  height: 261px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  min-height: 0;
+}
+
+.island[data-mode="conversation"] .welcome-body {
+  display: none;
+}
+
+.exp-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: auto 0;
+  padding-bottom: 28px;
+  z-index: 2;
+}
+
+.exp-greeting {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--text-primary);
+  text-align: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 极简无边框单行建议列表（对齐进度条与聊天框左缘，保持原 106px 占位） */
+.menu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+.menu-grid-harness {
+  display: none;
+}
+
+.welcome-body[data-brand="harness"] #menu-grid-deepseek {
+  display: none;
+}
+
+.welcome-body[data-brand="harness"] .menu-grid-harness {
+  display: flex;
+}
+
+.menu-card {
+  position: relative;
+  width: 100%;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 11px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: rgba(232, 237, 248, 0.88);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-card::after {
+  content: '›';
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(220, 228, 248, 0.72);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-card:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.028) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.menu-card:hover::after {
+  opacity: 0.55;
+  transform: translateX(0);
+}
+
+.menu-card:active {
+  transform: scale(0.985);
+}
+
+.card-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms ease;
+}
+
+.menu-card-screen .card-icon { color: #9aa7ff; }
+.menu-card-planner .card-icon { color: #f0be67; }
+.menu-card-shelf .card-icon { color: #7fd4f7; }
+
+.menu-card-screen:hover .card-icon { filter: drop-shadow(0 0 6px rgba(154, 167, 255, 0.45)); }
+.menu-card-planner:hover .card-icon { filter: drop-shadow(0 0 6px rgba(240, 190, 103, 0.45)); }
+.menu-card-shelf:hover .card-icon { filter: drop-shadow(0 0 6px rgba(127, 212, 247, 0.45)); }
+
+.menu-card:hover .card-icon {
+  transform: scale(1.08);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-card:hover .card-body {
+  transform: translateX(1px);
+}
+
+.card-title {
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(226, 233, 246, 0.86);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 180ms ease;
+}
+
+.menu-card:hover .card-title {
+  color: #ffffff;
+}
+
+/* 时间规划行内分裂按钮（按压迅速原地分裂为「屏幕识别」+「手动输入」） */
+.planner-split-slot {
+  position: relative;
+  width: 100%;
+  height: 29px;
+  min-height: 29px;
+}
+
+.planner-main-btn {
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 150ms ease,
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease;
+}
+
+.planner-split-slot.is-split .planner-main-btn {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.planner-split-halves {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.planner-split-slot.is-split .planner-split-halves {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.planner-half-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(143, 211, 244, 0.22);
+  background: rgba(255, 255, 255, 0.055);
+  color: #edf4ff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.planner-half-btn.half-left { transform: translateX(10px) scale(0.94); }
+.planner-half-btn.half-right { transform: translateX(-10px) scale(0.94); }
+
+.planner-split-slot.is-split .planner-half-btn.half-left,
+.planner-split-slot.is-split .planner-half-btn.half-right {
+  transform: translateX(0) scale(1);
+}
+
+.planner-half-btn:hover {
+  background: rgba(127, 212, 247, 0.16);
+  border-color: rgba(127, 212, 247, 0.45);
+  color: #ffffff;
+}
+
+.planner-half-btn:active { transform: scale(0.96) !important; }
+
+/* 灵动岛专属时间规划进度条模块 */
+.view-expanded {
+  --deck-planner-bg: rgba(24, 26, 34, 0.86);
+  --deck-planner-border: rgba(255, 255, 255, 0.085);
+  --deck-planner-radius: 14px;
+  --deck-planner-shadow: none;
+  --deck-planner-active-bg: rgba(34, 42, 58, 0.95);
+  --deck-planner-active-border: rgba(127, 212, 247, 0.48);
+  --deck-planner-active-shadow: 0 0 16px -6px rgba(127, 212, 247, 0.38);
+}
+
+.view-expanded.is-brand-morphing {
+  bottom: auto;
+  height: var(--brand-morph-frozen-h);
+}
+
+.view-expanded.is-brand-morphing,
+.view-expanded.is-brand-morphing .welcome-body,
+.view-expanded.is-brand-morphing .planner-mini-module,
+.view-expanded.is-brand-morphing .harness-command-deck,
+.view-expanded.is-brand-morphing .harness-takeover-cta,
+.view-expanded.is-brand-morphing .harness-scheme-track,
+.view-expanded.is-brand-morphing .harness-win-deck-wrap,
+.view-expanded.is-brand-morphing .harness-win-deck-wrap::before,
+.view-expanded.is-brand-morphing .harness-win-trigger,
+.view-expanded.is-brand-morphing .menu-grid,
+.view-expanded.is-brand-morphing .menu-card,
+.view-expanded.is-brand-morphing .planner-split-slot,
+.view-expanded.is-brand-morphing .composer-area {
+  transition: none !important;
+}
+
+.planner-mini-module {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: var(--deck-planner-radius);
+  border: 1px solid var(--deck-planner-border);
+  background: var(--deck-planner-bg);
+  box-shadow: var(--deck-planner-shadow);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.planner-mini-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.planner-mini-module:hover {
+  background: rgba(34, 38, 50, 0.94);
+  border-color: rgba(127, 212, 247, 0.3);
+  transform: translateY(-1px);
+}
+
+.planner-mini-module.subpanel-active {
+  background: var(--deck-planner-active-bg);
+  border-color: var(--deck-planner-active-border);
+  box-shadow: var(--deck-planner-active-shadow);
+}
+
+.mini-progress-col {
+  width: 112px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mini-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-clock-pct { color: #8fd3f4; font-weight: 600; }
+
+.mini-bar-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6b96f0 0%, #7fd4f7 100%);
+  transition: width 500ms ease;
+}
+
+.mini-next-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mini-next-title {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(240, 244, 252, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-next-delta {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: rgba(127, 212, 247, 0.14);
+  color: #a9e5ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-open-arrow {
+  color: rgba(210, 220, 240, 0.55);
+  flex-shrink: 0;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.planner-mini-module:hover .mini-open-arrow {
+  transform: translate(1px, -1px);
+  color: #ffffff;
+}
+
+/* Composer 处于手动规划录入态时的柔和提示框 */
+.deepseek-composer.planner-draft-mode {
+  border-color: rgba(127, 212, 247, 0.45);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.48),
+    0 0 0 2px rgba(127, 212, 247, 0.16);
+}
+

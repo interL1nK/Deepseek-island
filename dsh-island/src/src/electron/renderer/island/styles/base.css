@@ -1,0 +1,443 @@
+:root {
+  --bg-deepseek: #121216;
+  --bg-capsule: rgba(24, 25, 31, 0.92);
+  --bg-capsule-hover: rgba(34, 36, 45, 0.96);
+  --text-primary: #f5f7fc;
+  --text-secondary: rgba(218, 224, 238, 0.72);
+  --text-muted: rgba(196, 204, 222, 0.54);
+  --status-dot: #9aa7ff;
+  --accent-glow: rgba(138, 122, 214, 0.22);
+  --morph-energy: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+/* ===========================
+   SHELL & RESTRAINED HALO
+   =========================== */
+.island-shell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease-out 40ms;
+}
+
+/* edge-peek 默认隐藏态：完全滑出屏幕顶端并淡出，实现零遮挡待机 */
+.island-shell[data-mode="hidden"] {
+  opacity: 0;
+  transform: translateY(-48px) scale(0.88);
+  pointer-events: none;
+}
+
+.island-shell[data-mode="hidden"] .island-outer-glow {
+  display: none;
+}
+
+.island-shell[data-mode="hidden"] * {
+  animation-play-state: paused !important;
+}
+
+.island[data-interaction="edge-peek"][data-mode="compact"] .view-compact,
+.island[data-interaction="edge-peek"][data-mode="activity"] .view-compact,
+.island[data-interaction="edge-peek"][data-mode="toast"] .view-toast {
+  cursor: pointer;
+}
+
+.island-outer-glow {
+  position: absolute;
+  inset: -12px -18px -18px -18px;
+  border-radius: 44px;
+  background: radial-gradient(
+    ellipse at 50% 56%,
+    rgba(164, 114, 212, 0.22) 0%,
+    rgba(96, 125, 220, 0.12) 44%,
+    rgba(96, 125, 220, 0.04) 68%,
+    rgba(0, 0, 0, 0) 86%
+  );
+  opacity: calc(0.06 + var(--morph-energy) * 0.36);
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.island-shell[data-mode="expanded"] .island-outer-glow,
+.island-shell[data-mode="conversation"] .island-outer-glow {
+  opacity: calc(0.22 + var(--morph-energy) * 0.24);
+}
+
+/* ===========================
+   DYNAMIC ISLAND CONTAINER
+   =========================== */
+.island {
+  position: relative;
+  width: 170px;
+  height: 36px;
+  border-radius: 18px;
+  background:
+    radial-gradient(110% 78% at 50% 105%, rgba(118, 86, 186, 0.15) 0%, rgba(18, 18, 22, 0) 64%),
+    linear-gradient(180deg, #141419 0%, #101015 100%);
+  color: var(--text-primary);
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.52),
+    0 3px 10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 300ms ease;
+}
+
+.island.is-morphing {
+  will-change: width, height, border-radius, transform;
+}
+
+.island[data-mode="expanded"],
+.island[data-mode="conversation"] {
+  box-shadow:
+    0 22px 56px rgba(0, 0, 0, 0.7),
+    0 6px 18px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.095);
+}
+
+.island[data-status="idle"] {
+  --status-dot: #9aa7ff;
+  --accent-glow: rgba(138, 122, 214, 0.2);
+}
+.island[data-status="thinking"] {
+  --status-dot: #a78bfa;
+  --accent-glow: rgba(139, 92, 246, 0.28);
+}
+.island[data-status="tool"] {
+  --status-dot: #e5b869;
+  --accent-glow: rgba(214, 174, 96, 0.24);
+}
+.island[data-status="success"] {
+  --status-dot: #63c795;
+  --accent-glow: rgba(88, 196, 142, 0.24);
+}
+.island[data-status="error"] {
+  --status-dot: #e07a84;
+  --accent-glow: rgba(224, 122, 132, 0.28);
+}
+
+.island-rim-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(154, 174, 255, 0.24);
+  box-shadow: inset 0 0 18px -8px var(--accent-glow);
+  pointer-events: none;
+  opacity: calc(0.12 + var(--morph-energy) * 0.62);
+  transition: opacity 260ms ease, border-color 260ms ease;
+}
+
+.island[data-mode="expanded"] .island-rim-glow,
+.island[data-mode="conversation"] .island-rim-glow {
+  opacity: calc(0.28 + var(--morph-energy) * 0.45);
+}
+
+.island:not([data-mode="hidden"])[data-status="thinking"] .island-rim-glow,
+.island:not([data-mode="hidden"])[data-status="tool"] .island-rim-glow {
+  border-color: rgba(167, 139, 250, 0.42);
+  animation: rimPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes rimPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.78; }
+}
+
+.sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.island[data-mode="expanded"] .sparkle-canvas {
+  opacity: 0.72;
+}
+
+.island[data-mode="conversation"] .sparkle-canvas {
+  opacity: 0.32;
+}
+
+.island[data-mode="toast"] .sparkle-canvas {
+  opacity: 0.3;
+}
+
+.island-aurora {
+  position: absolute;
+  inset: -25% -15% auto -15%;
+  height: 130px;
+  background: radial-gradient(
+    ellipse at 50% 6%,
+    var(--accent-glow) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  opacity: calc(0.24 + var(--morph-energy) * 0.32);
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.island-specular {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* 模式切换时从 Hero Logo 中心荡开的裁切微光涟漪（Strictly clipped inside #island） */
+.island-brand-ripple {
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.18);
+  background: radial-gradient(
+    circle,
+    rgba(130, 186, 255, 0.34) 0%,
+    rgba(116, 138, 255, 0.16) 44%,
+    rgba(116, 138, 255, 0) 74%
+  );
+}
+
+.island-brand-ripple[data-brand="harness"] {
+  background: radial-gradient(
+    circle,
+    rgba(125, 211, 252, 0.32) 0%,
+    rgba(138, 122, 236, 0.16) 46%,
+    rgba(138, 122, 236, 0) 74%
+  );
+}
+
+/* ===========================
+   DEEPSEEK 4-COLOR SPARKLE LOGO
+   =========================== */
+.deepseek-logo-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.compact-logo { width: 19px; height: 19px; }
+.hero-logo {
+  width: 66px;
+  height: 66px;
+  padding: 2px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-app-region: no-drag;
+  transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-logo[data-brand="harness"] {
+  padding: 0;
+}
+.hero-logo .deepseek-logo-halo { display: none; }
+.hero-logo .deepseek-svg {
+  filter: drop-shadow(0 0 9px rgba(96, 158, 255, 0.34));
+  animation: heroLogoBreath 4.2s ease-in-out infinite;
+}
+.island:not([data-mode="expanded"]) .hero-logo .deepseek-svg {
+  animation: none;
+}
+.hero-logo:hover .deepseek-svg {
+  filter: drop-shadow(0 0 15px rgba(130, 178, 255, 0.58));
+}
+.hero-logo:active .deepseek-svg {
+  transform: scale(0.92);
+}
+.hero-logo.is-brand-swapping .deepseek-svg {
+  animation: none;
+}
+.view-expanded.is-brand-morphing .hero-logo {
+  transition: none !important;
+}
+
+.deepseek-svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(130, 155, 235, 0.28));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+}
+
+.deepseek-logo-halo {
+  position: absolute;
+  inset: -38%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(130, 150, 240, 0.24) 0%,
+    rgba(168, 120, 220, 0.10) 42%,
+    rgba(130, 150, 240, 0.03) 68%,
+    rgba(0, 0, 0, 0) 85%
+  );
+  opacity: 0.65;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 移植修正：只关掉紧凑胶囊上图标背后的光晕层，主岛与拖拽区保持原样。
+   原版这里有一层 inset:-38% 的 radial-gradient 圆斑（直径是图标的 1.75 倍），
+   换成一整块实心鲸鱼后会变成一个明显的"光圈"，和干净的图形不搭。
+   用 display 隐藏而不是删 DOM —— logo-transfer.js 会直接对 halo.style.opacity
+   赋值且没有 null 检查。 */
+.compact-logo .deepseek-logo-halo {
+  display: none;
+}
+
+.island[data-status="thinking"] .deepseek-svg,
+.island[data-status="tool"] .deepseek-svg {
+  animation: deepseekCalmBreath 3.4s ease-in-out infinite;
+}
+
+.deepseek-flourish .deepseek-svg {
+  animation: deepseekGentlePulse 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 零软件模糊开销：呼吸动画仅驱动 transform，不重绘 CPU drop-shadow 模糊核 */
+@keyframes deepseekCalmBreath {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes deepseekGentlePulse {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heroLogoBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.island-logo-transfer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.island-logo-transfer svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.island.is-logo-transferring :is(.compact-logo, .hero-logo) > .deepseek-svg {
+  opacity: 0;
+}
+
+.island.is-logo-transferring .compact-logo .deepseek-logo-halo {
+  opacity: 0;
+}
+
+/* ===========================
+   VIEWS & SILKY ASYMMETRIC MORPH
+   =========================== */
+.view {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.97) translateY(-4px);
+  transition:
+    opacity 130ms ease-out,
+    transform 170ms ease-out;
+}
+
+.island[data-mode="compact"] .view-compact,
+.island[data-mode="activity"] .view-compact,
+.island[data-mode="toast"] .view-toast,
+.island[data-mode="dropzone"] .view-dropzone,
+.island[data-mode="expanded"] .view-expanded,
+.island[data-mode="conversation"] .view-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) 35ms,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1) 25ms;
+}
+
+.view-expanded .stagger-1,
+.view-expanded .stagger-2,
+.view-expanded .stagger-3 {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 100ms ease-out, transform 110ms ease-out;
+}
+
+.island[data-mode="expanded"] .view-expanded .stagger-1,
+.island[data-mode="expanded"] .view-expanded .stagger-2,
+.island[data-mode="expanded"] .view-expanded .stagger-3,
+.island[data-mode="conversation"] .view-expanded .stagger-1,
+.island[data-mode="conversation"] .view-expanded .stagger-2,
+.island[data-mode="conversation"] .view-expanded .stagger-3 {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.island[data-mode="expanded"] .view-expanded .stagger-1,
+.island[data-mode="conversation"] .view-expanded .stagger-1 { transition-delay: 25ms; }
+.island[data-mode="expanded"] .view-expanded .stagger-2,
+.island[data-mode="conversation"] .view-expanded .stagger-2 { transition-delay: 50ms; }
+.island[data-mode="expanded"] .view-expanded .stagger-3,
+.island[data-mode="conversation"] .view-expanded .stagger-3 { transition-delay: 75ms; }

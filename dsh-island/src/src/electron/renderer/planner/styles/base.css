@@ -1,0 +1,153 @@
+:root {
+  --bg-top: #14161e;
+  --bg-bottom: #0d0f15;
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --text-primary: #f5f7fc;
+  --text-secondary: rgba(218, 224, 240, 0.75);
+  --text-muted: rgba(192, 200, 220, 0.54);
+  --accent-cyan: #7fd4f7;
+  --accent-indigo: #98a9ff;
+  --accent-green: #58cf95;
+  --accent-amber: #f0be67;
+  --accent-rose: #ec7e8c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
+}
+
+.planner-frame {
+  width: 100%;
+  height: 100%;
+  padding: 14px 36px 32px 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.planner-frame[data-dock-side="left"] {
+  justify-content: flex-end;
+}
+
+.planner-frame[data-dock-side="bottom"] {
+  justify-content: center;
+}
+
+/* ===========================
+   时间段光影与氛围主题体系
+   保持暗色玻璃基底确保文字永远清晰高对比，通过穹顶天光/光球轨迹/色温表达昼夜流转
+   =========================== */
+.planner-window {
+  --sky-top: rgba(68, 126, 232, 0.24);
+  --sky-mid: rgba(48, 86, 178, 0.10);
+  --sky-horizon: rgba(120, 178, 255, 0.08);
+  --orb-core: rgba(176, 220, 255, 0.92);
+  --orb-halo: rgba(96, 168, 255, 0.34);
+  --orb-size: 92px;
+  --orb-x: 50%;
+  --orb-y: 12%;
+  --stars-opacity: 0;
+  --bar-start: #5b96f2;
+  --bar-end: #7fd4f7;
+  --phase-accent: #8ad6ff;
+  --phase-pill-bg: rgba(127, 212, 247, 0.14);
+  --phase-pill-border: rgba(127, 212, 247, 0.30);
+  --window-rim: rgba(154, 198, 255, 0.20);
+  --morph-energy: 0;
+
+  position: relative;
+  width: 56px;
+  height: 56px;
+  max-width: 466px;
+  max-height: 656px;
+  border-radius: 28px;
+  opacity: 0;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  border: 1px solid var(--window-rim);
+  box-shadow:
+    0 18px 36px -6px rgba(0, 0, 0, 0.64),
+    0 4px 12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  transition:
+    border-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.planner-window.is-morphing {
+  will-change: width, height, border-radius, opacity, transform;
+}
+
+.planner-window.is-morphing .planner-header {
+  -webkit-app-region: no-drag;
+}
+
+.planner-frame[data-dock-side="left"] .planner-window {
+  align-items: flex-end;
+}
+
+.planner-frame[data-dock-side="bottom"] .planner-window {
+  align-items: center;
+}
+
+/* 固定宽度内层容器：展开/回吸时绝不压扁或拉伸文字控件 */
+.planner-inner {
+  position: relative;
+  z-index: 2;
+  width: 466px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-6px, 0, 0);
+  transition:
+    opacity 100ms ease-out,
+    transform 120ms ease-out;
+}
+
+.planner-frame[data-dock-side="left"] .planner-inner {
+  transform: translate3d(6px, 0, 0);
+}
+
+.planner-frame[data-dock-side="bottom"] .planner-inner {
+  transform: translate3d(0, -6px, 0);
+}
+
+.planner-window.is-morphing .planner-inner {
+  height: var(--target-h, 100%);
+}
+
+.planner-window.is-morphing .timeline-scroll {
+  overflow-y: hidden;
+}
+
+.planner-window.is-content-visible .planner-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+

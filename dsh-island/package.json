@@ -1,0 +1,28 @@
+{
+  "name": "dsh-island",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Windows Dynamic Island floating companion natively bound to Harness via Sidecar watchdog and zero-API-key agentapi conversations.",
+  "main": "plugin/index.js",
+  "exports": {
+    ".": "./plugin/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "plugin",
+    "src",
+    "docs",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "runtime",
+    "package.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

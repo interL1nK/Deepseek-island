@@ -1,0 +1,524 @@
+/* ==============================================================
+   HARNESS (HARNESS) 3-PART COMMAND DECK & THUMBNAIL SECONDARY MENU
+   ============================================================== */
+.harness-command-deck {
+  display: none;
+  width: 100%;
+  height: 92px;
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 9px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 4;
+}
+
+.island[data-mode="expanded"][data-island-module="harness"] .harness-command-deck {
+  display: grid;
+}
+
+.island[data-mode="expanded"][data-island-module="harness"] .planner-mini-module {
+  display: none;
+}
+
+.island[data-mode="expanded"][data-island-module="harness"] .welcome-body {
+  flex: 0 0 213px;
+  height: 213px;
+}
+
+.view-expanded {
+  --deck-cta-bg:
+    radial-gradient(115% 85% at 50% 0%, rgba(125, 198, 248, 0.14) 0%, rgba(118, 86, 186, 0.05) 58%, transparent 100%),
+    linear-gradient(180deg, rgba(30, 32, 43, 0.96) 0%, rgba(21, 22, 30, 0.98) 100%);
+  --deck-cta-border: rgba(154, 174, 255, 0.22);
+  --deck-cta-radius: 20px;
+  --deck-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.42);
+  --deck-cta-running-bg:
+    radial-gradient(120% 90% at 50% 0%, rgba(224, 122, 132, 0.18) 0%, rgba(224, 122, 132, 0.04) 68%, transparent 100%),
+    linear-gradient(180deg, rgba(35, 25, 31, 0.97) 0%, rgba(23, 18, 23, 0.99) 100%);
+  --deck-cta-running-border: rgba(224, 122, 132, 0.40);
+  --deck-track-bg: rgba(17, 18, 24, 0.96);
+  --deck-track-border: rgba(255, 255, 255, 0.085);
+  --deck-track-radius: 20.5px;
+  --deck-track-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --deck-trigger-bg: linear-gradient(180deg, rgba(29, 31, 41, 0.96) 0%, rgba(21, 22, 30, 0.98) 100%);
+  --deck-trigger-border: rgba(255, 255, 255, 0.095);
+  --deck-trigger-radius: 14px;
+  --deck-trigger-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 5px 14px rgba(0, 0, 0, 0.38);
+  --deck-lip-bg: rgba(24, 26, 35, 0.92);
+  --deck-lip-border: rgba(255, 255, 255, 0.085);
+}
+
+/* 备忘录 <-> HARNESS 3 分区轮廓舞台（真实内容在目标尺寸原生排版，舞台仅负责轮廓与退出快照） */
+.deck-morph-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.deck-morph-stage *,
+.deck-morph-stage *::before,
+.deck-morph-stage *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.deck-outline-shell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.deck-outline-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.deck-outline-layer.layer-planner {
+  background: var(--deck-planner-bg);
+  border: 1px solid var(--deck-planner-border);
+  box-shadow: var(--deck-planner-shadow);
+}
+
+.deck-outline-layer.layer-planner.is-active {
+  background: var(--deck-planner-active-bg);
+  border-color: var(--deck-planner-active-border);
+  box-shadow: var(--deck-planner-active-shadow);
+}
+
+.deck-outline-shell.outline-cta .layer-planner {
+  border-right-color: transparent;
+}
+
+.deck-outline-shell.outline-track .layer-planner {
+  border-left-color: transparent;
+}
+
+.deck-outline-shell.outline-cta .layer-harness {
+  background: var(--deck-cta-bg);
+  border: 1px solid var(--deck-cta-border);
+  box-shadow: var(--deck-cta-shadow);
+}
+
+.deck-outline-shell.outline-cta.is-running .layer-harness {
+  background: var(--deck-cta-running-bg);
+  border-color: var(--deck-cta-running-border);
+}
+
+.deck-outline-shell.outline-track .layer-harness {
+  background: var(--deck-track-bg);
+  border: 1px solid var(--deck-track-border);
+  box-shadow: var(--deck-track-shadow);
+}
+
+.deck-outline-shell.outline-trigger .layer-harness {
+  background: var(--deck-trigger-bg);
+  border: 1px solid var(--deck-trigger-border);
+  box-shadow: var(--deck-trigger-shadow);
+}
+
+.deck-outline-trigger-group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deck-outline-lip {
+  position: absolute;
+  top: -3px;
+  left: 14px;
+  right: 14px;
+  height: 10px;
+  border-radius: 9px 9px 0 0;
+  background: var(--deck-lip-bg);
+  border: 1px solid var(--deck-lip-border);
+  border-bottom: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deck-outline-trigger-group .deck-outline-shell.outline-trigger {
+  inset: 0;
+  z-index: 1;
+}
+
+.deck-exit-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.deck-exit-layer > * {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+
+.deck-exit-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.deck-exit-row > * {
+  width: 100% !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+/* 防止克隆到形态舞台的节点受父级 data-island-module / data-brand 的 display: none 影响 */
+.deck-morph-stage .planner-mini-module {
+  display: flex !important;
+}
+
+.deck-morph-stage .menu-grid {
+  display: flex !important;
+}
+
+/* 过渡期间暂停交互，HARNESS 轮廓移动时由舞台独占按钮的背景、边框和阴影。 */
+.view-expanded.is-brand-morphing .planner-mini-module,
+.view-expanded.is-brand-morphing .harness-command-deck,
+.view-expanded.is-brand-morphing .menu-grid {
+  pointer-events: none;
+  z-index: 4;
+}
+
+.view-expanded.is-brand-morphing .planner-mini-module,
+.harness-command-deck.uses-morph-outline .harness-takeover-cta,
+.harness-command-deck.uses-morph-outline .harness-scheme-track,
+.harness-command-deck.uses-morph-outline .harness-win-trigger {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.view-expanded.is-brand-morphing .planner-mini-module::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--deck-real-chrome, 0);
+}
+
+.view-expanded.is-brand-morphing .planner-mini-module::before {
+  background: var(--deck-planner-bg);
+  border: 1px solid var(--deck-planner-border);
+  box-shadow: var(--deck-planner-shadow);
+}
+
+.view-expanded.is-brand-morphing .planner-mini-module.subpanel-active::before {
+  background: var(--deck-planner-active-bg);
+  border-color: var(--deck-planner-active-border);
+  box-shadow: var(--deck-planner-active-shadow);
+}
+
+.harness-command-deck.uses-morph-outline .harness-win-deck-wrap::before {
+  opacity: 0;
+}
+
+.view-expanded.is-brand-settling .harness-takeover-cta,
+.view-expanded.is-brand-settling .harness-win-trigger,
+.view-expanded.is-brand-settling .harness-win-deck-wrap::before {
+  transition: none;
+}
+
+.island.has-harness-popover-open .view-expanded {
+  opacity: 0.32;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+.harness-takeover-cta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--deck-cta-radius);
+  padding: 10px;
+  border: 1px solid var(--deck-cta-border);
+  background: var(--deck-cta-bg);
+  box-shadow: var(--deck-cta-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #f2f6ff;
+  transition: transform 140ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.harness-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.harness-takeover-cta:hover {
+  border-color: rgba(154, 196, 255, 0.38);
+  background:
+    radial-gradient(115% 85% at 50% 0%, rgba(125, 198, 248, 0.20) 0%, rgba(118, 86, 186, 0.08) 60%, transparent 100%),
+    linear-gradient(180deg, rgba(38, 41, 55, 0.98) 0%, rgba(25, 27, 37, 0.99) 100%);
+}
+
+.harness-takeover-cta:active {
+  transform: scale(0.97);
+}
+
+.harness-takeover-cta.is-running {
+  border-color: var(--deck-cta-running-border);
+  background: var(--deck-cta-running-bg);
+}
+
+.harness-cta-ring {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(44, 48, 64, 0.95) 0%, rgba(28, 30, 42, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: #dbeafe;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.harness-takeover-cta.is-running .harness-cta-ring {
+  border-color: rgba(224, 122, 132, 0.38);
+  background: linear-gradient(180deg, rgba(58, 32, 41, 0.96) 0%, rgba(36, 22, 29, 0.98) 100%);
+  color: #fecdd3;
+}
+
+.harness-cta-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.harness-cta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e07a84;
+  animation: harnessDotPulse 1.6s ease-in-out infinite;
+}
+
+.harness-cta-dot.is-hidden,
+.harness-win-count.is-hidden,
+.harness-pop-select-all.is-hidden {
+  display: none;
+}
+
+@keyframes harnessDotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+
+.harness-cta-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.harness-deck-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.harness-scheme-track {
+  position: relative;
+  height: 41px;
+  border-radius: 999px;
+  background: var(--deck-track-bg);
+  border: 1px solid var(--deck-track-border);
+  padding: 3.5px;
+  box-shadow: var(--deck-track-shadow);
+}
+
+.harness-track-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  z-index: 1;
+}
+
+.harness-scheme-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(38, 41, 54, 0.96) 0%, rgba(26, 28, 38, 0.98) 100%);
+  border: 1px solid rgba(154, 184, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 10px rgba(0, 0, 0, 0.42);
+  transform: translateX(100%);
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  pointer-events: none;
+}
+
+.harness-scheme-track[data-scheme="mouse"] .harness-scheme-thumb {
+  transform: translateX(0%);
+  border-color: rgba(180, 190, 230, 0.24);
+}
+
+.harness-scheme-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  color: rgba(214, 222, 240, 0.56);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.harness-scheme-btn.is-active {
+  color: #f4f7ff;
+}
+
+.harness-win-deck-wrap {
+  position: relative;
+  height: 44px;
+  padding-top: 3px;
+  transition: padding-top 180ms ease;
+}
+
+.harness-win-deck-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 10px;
+  border-radius: 9px 9px 0 0;
+  background: var(--deck-lip-bg);
+  border: 1px solid var(--deck-lip-border);
+  border-bottom: none;
+  transition: opacity 180ms ease;
+}
+
+.harness-win-deck-wrap.is-single { padding-top: 0; }
+.harness-win-deck-wrap.is-single::before { opacity: 0; pointer-events: none; }
+
+.harness-win-trigger {
+  position: relative;
+  width: 100%;
+  height: 41px;
+  border-radius: var(--deck-trigger-radius);
+  border: 1px solid var(--deck-trigger-border);
+  background: var(--deck-trigger-bg);
+  box-shadow: var(--deck-trigger-shadow);
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #f2f6ff;
+  transition: height 180ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.harness-trigger-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.harness-win-deck-wrap.is-single .harness-win-trigger { height: 44px; }
+
+.harness-win-trigger:hover,
+.harness-win-trigger.is-open {
+  border-color: rgba(154, 196, 255, 0.36);
+  background: linear-gradient(180deg, rgba(37, 40, 53, 0.98) 0%, rgba(25, 27, 36, 0.99) 100%);
+}
+
+.harness-win-trigger-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.harness-win-trigger-main svg { flex-shrink: 0; }
+
+.harness-win-prefix {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+  flex-shrink: 0;
+}
+
+.harness-win-summary {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.harness-win-trigger-tail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.harness-win-count {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  color: #bae6fd;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.harness-win-chev {
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.harness-win-trigger.is-open .harness-win-chev {
+  transform: rotate(180deg);
+}
+

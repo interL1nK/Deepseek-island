@@ -1,0 +1,49 @@
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.icon-btn {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(232, 236, 246, 0.78);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease, opacity 160ms ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+  pointer-events: none;
+}
+
+.icon-btn.pinned,
+.icon-btn.is-active {
+  background: rgba(154, 167, 255, 0.2);
+  border-color: rgba(154, 167, 255, 0.45);
+  color: #e4e9ff;
+}
+
+.icon-btn.close-btn:hover,
+.icon-btn.danger-btn:hover {
+  background: rgba(236, 126, 140, 0.25);
+  border-color: rgba(236, 126, 140, 0.42);
+  color: #ffffff;
+}

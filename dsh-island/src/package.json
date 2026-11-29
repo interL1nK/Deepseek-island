@@ -1,0 +1,21 @@
+{
+  "name": "dsh-island",
+  "version": "1.0.0",
+  "description": "Windows Dynamic Island floating companion natively bound to Harness via Sidecar watchdog and agentapi (zero API key)",
+  "main": "src/electron/main.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node src/sidecar-host.mjs",
+    "helper": "electron .",
+    "mcp": "node src/mcp-server.mjs",
+    "sync-plugin": "node scripts/sync-plugin.mjs",
+    "check": "node scripts/check-all.mjs",
+    "test:regression": "node scripts/test-regression.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1"
+  }
+}

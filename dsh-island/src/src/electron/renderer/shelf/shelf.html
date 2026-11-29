@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./shelf.css" />
+  <link rel="stylesheet" href="../shared/subpanel-header.css" />
+</head>
+<body>
+  <div class="shelf-frame" id="shelf-frame" data-dock-side="left">
+    <div class="shelf-window" id="shelf-window">
+      <div class="shelf-ambient" aria-hidden="true"></div>
+      <div class="window-specular" aria-hidden="true"></div>
+      <div class="shelf-rim-glow" aria-hidden="true"></div>
+
+      <div class="shelf-inner" id="shelf-inner">
+        <header class="shelf-header">
+          <div class="header-controls header-controls-left">
+            <button
+              type="button"
+              class="icon-btn select-all-btn"
+              id="btn-select-all"
+              aria-pressed="false"
+              title="全选"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <path d="m8.5 12.2 2.4 2.4 4.8-5"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn danger-btn" id="btn-clear-all" title="清空托盘（不删源文件）">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16"/>
+                <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                <path d="M6.5 7l1 12a2 2 0 0 0 2 1.8h5a2 2 0 0 0 2-1.8l1-12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="header-controls">
+            <button
+              type="button"
+              class="icon-btn pin-btn"
+              id="btn-always-show"
+              role="switch"
+              aria-checked="false"
+              title="常驻桌面（可自由拖动位置）"
+            >
+              <svg width="13" height="13" aria-hidden="true">
+                <use href="../shared/subpanel-header-icons.svg#pin"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn close-btn" id="btn-close" title="收起托盘 (Esc)">
+              <svg width="13" height="13" aria-hidden="true">
+                <use href="../shared/subpanel-header-icons.svg#close"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="shelf-body" id="shelf-body">
+          <div class="shelf-drop-overlay" id="shelf-drop-overlay" aria-hidden="true">
+            <div class="drop-overlay-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/>
+                <polyline points="8 10 12 14 16 10"/>
+                <line x1="12" y1="3" x2="12" y2="14"/>
+              </svg>
+              <span id="shelf-drop-label">松手导入文件</span>
+            </div>
+          </div>
+
+          <div class="shelf-empty" id="shelf-empty">
+            <button type="button" class="empty-pick-btn" id="btn-empty-pick" title="选择文件加入托盘">
+              <span class="empty-pick-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M12 18v-6"/>
+                  <path d="m9.5 14.5 2.5-2.5 2.5 2.5"/>
+                </svg>
+              </span>
+              <span>点击或拖入文件</span>
+            </button>
+          </div>
+
+          <div class="shelf-list" id="shelf-list"></div>
+          <div class="shelf-motion-layer" id="shelf-motion-layer" aria-hidden="true"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="../shared/subpanel-motion.js"></script>
+  <script defer src="./shelf-motion.js"></script>
+  <script defer src="./shelf.js"></script>
+</body>
+</html>

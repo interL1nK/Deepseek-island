@@ -1,0 +1,502 @@
+/* ===========================
+   清晰分层的列表与逐日卡片区域
+   =========================== */
+.timeline-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 10px 14px 12px;
+}
+
+.timeline-scroll::-webkit-scrollbar { width: 4px; }
+.timeline-scroll::-webkit-scrollbar-track { background: transparent; }
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.empty-state {
+  height: auto;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 16px;
+}
+
+.empty-state.anim-enter {
+  animation: plannerViewSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.empty-icon {
+  font-size: 20px;
+  color: var(--phase-accent);
+  opacity: 0.78;
+}
+
+.empty-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(242, 245, 252, 0.9);
+}
+
+.empty-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-content.anim-enter {
+  animation: plannerViewSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plannerViewSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--slide-x, 0px), 5px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.rail-item-wrap.stagger-in,
+.day-plan-card.stagger-in {
+  animation: plannerCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 28ms) both;
+}
+
+@keyframes plannerCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 单日时间线容器（带清晰左侧竖向时间轴线） */
+.day-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.day-timeline-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0f4ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-timeline-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: var(--phase-pill-bg);
+  color: var(--phase-accent);
+}
+
+.day-timeline-stats {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 16px;
+}
+
+.day-rail::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--phase-pill-border), rgba(255, 255, 255, 0.08));
+}
+
+.rail-item-wrap {
+  position: relative;
+}
+
+.rail-node {
+  position: absolute;
+  left: -14.5px;
+  top: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-indigo);
+  border: 1.5px solid #12141b;
+  z-index: 2;
+}
+
+.rail-node.ongoing { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+.rail-node.urgent { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+.rail-node.overdue { background: var(--accent-rose); }
+.rail-node.done { background: rgba(88, 207, 149, 0.55); }
+
+/* 底部跳转多日入口卡片 */
+.future-bridge-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 13px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.future-bridge-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--phase-pill-border);
+  color: #ffffff;
+}
+
+/* 多日日程表：逐日独立卡片 */
+.day-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.day-plan-card.is-overdue-box {
+  border-color: rgba(236, 126, 140, 0.25);
+  background: rgba(236, 126, 140, 0.045);
+}
+
+.day-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day-card-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.day-card-chevron {
+  width: 13px;
+  height: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+
+.day-card-toggle:hover .day-card-chevron {
+  color: #ffffff;
+}
+
+.day-plan-card.is-collapsed .day-card-chevron {
+  transform: rotate(-90deg);
+}
+
+.day-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.day-card-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f4f7ff;
+}
+
+.day-card-count {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.075);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-card-open {
+  border: none;
+  background: transparent;
+  color: var(--phase-accent);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.day-card-open:hover {
+  text-decoration: underline;
+}
+
+.day-mini-track {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.day-mini-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--phase-accent);
+}
+
+.day-mini-dot.done {
+  background: rgba(88, 207, 149, 0.55);
+}
+
+.day-card-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 275ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.day-card-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.day-plan-card.is-collapsed .day-card-collapse {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -8px;
+}
+
+.day-card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 日程条目卡片 */
+.plan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8.5px 10px;
+  border-radius: 13px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    opacity 170ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+.plan-item.is-removing {
+  opacity: 0;
+  transform: translateX(12px) scale(0.95);
+  pointer-events: none;
+}
+
+.plan-item.done .plan-check {
+  animation: checkPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.85); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.plan-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.plan-item.is-linked {
+  background: var(--phase-pill-bg);
+  border-color: var(--phase-pill-border);
+  box-shadow: 0 0 14px -4px var(--orb-halo);
+}
+
+.plan-item.is-flash {
+  animation: itemFlash 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes itemFlash {
+  0% { box-shadow: 0 0 0 2px var(--phase-accent), 0 0 18px var(--orb-halo); }
+  100% { box-shadow: none; }
+}
+
+.plan-item.done {
+  opacity: 0.55;
+}
+
+.plan-check {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(210, 220, 242, 0.42);
+  background: transparent;
+  color: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.plan-check:hover {
+  border-color: var(--phase-accent);
+}
+
+.plan-item.done .plan-check {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #09130e;
+}
+
+.plan-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plan-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.plan-item.done .plan-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.plan-delta {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  background: rgba(152, 169, 255, 0.14);
+  color: #c8d3ff;
+}
+
+.plan-delta.ongoing { background: rgba(88, 207, 149, 0.18); color: #8af0bd; }
+.plan-delta.urgent { background: rgba(240, 190, 103, 0.18); color: #ffd78d; }
+.plan-delta.overdue { background: rgba(236, 126, 140, 0.18); color: #ffb0ba; }
+.plan-delta.done { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
+
+.plan-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.plan-time {
+  font-variant-numeric: tabular-nums;
+  color: rgba(196, 212, 245, 0.88);
+}
+
+.priority-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-high { background: var(--accent-amber); }
+.priority-medium { background: var(--accent-cyan); }
+.priority-low { background: rgba(196, 204, 222, 0.45); }
+
+.plan-note {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+.plan-delete {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(196, 204, 222, 0.45);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.plan-item:hover .plan-delete { opacity: 1; }
+.plan-delete:hover {
+  background: rgba(236, 126, 140, 0.22);
+  color: #ffb0ba;
+}

@@ -1,0 +1,7 @@
+node_modules/
+captures/*.jpg
+captures/*.png
+captures/drop-*
+.captures/
+.DS_Store
+Thumbs.db

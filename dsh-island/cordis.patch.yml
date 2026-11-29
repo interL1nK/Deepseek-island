@@ -1,0 +1,32 @@
+# DeepSeek Island -> DeepSeek Harness bundle.
+#
+# This is a 1:1 port. The original project is vendored under `src/` verbatim so
+# every pixel, curve constant and geometry value is the one from the reference.
+# Only two things change:
+#   * brand strings (DeepSeek -> DeepSeek, Harness / HARNESS -> Harness)
+#   * the runtime adapter that used to call the Harness `agentapi` CLI
+#
+# Row ids keep their original names so the source stays greppable.
+
+- insert:
+    - id: preset-island
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: island
+        name: 灵动岛模式
+        description: 灵动岛的常规对话、识屏、时间规划与电脑接管，共用同一个 Harness 会话。
+        order: 6
+        plugins:
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+
+    - id: dsh-island-host
+      name: 'dsh-island'
